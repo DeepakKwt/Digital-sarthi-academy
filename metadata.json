@@ -1,0 +1,6 @@
+{
+  "name": "Digital Sarthi Academy",
+  "description": "पोटमदगा, दुलमी, रामगढ़ (झारखंड) में 100% प्रैक्टिकल कंप्यूटर ट्रेनिंग, DCA, ADCA, DTP, AI Skills, Spoken English, CSC एवं साइबर कैफ़े केंद्र।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

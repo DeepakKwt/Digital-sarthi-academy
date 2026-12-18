@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0F2A5F;
+  --color-on-navy: #FFFFFF;
+  --color-royal-blue: #1D4ED8;
+  --color-on-royal-blue: #FFFFFF;
+  --color-amber: #F59E0B;
+  --color-on-amber: #0F2A5F;
+  --color-yellow: #FACC15;
+  --color-on-yellow: #0F2A5F;
+  --color-whatsapp: #15803D;
+  --color-on-whatsapp: #FFFFFF;
+  --color-ice-blue: #F4F7FC;
+  --color-warm-cream: #FFFBEB;
+
+  --color-light-primary-container: #DBEAFE;
+  --color-light-secondary-container: #EFF6FF;
+  --color-light-tertiary-container: #FEF3C7;
+  --color-light-on-tertiary-container: #78350F;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-variant: #F4F7FC;
+  --color-light-on-surface: #0F2A5F;
+  --color-light-on-surface-variant: #334155;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #CBD5E1;
+
+  --font-display: "Noto Sans Devanagari", sans-serif;
+  --font-body: "Noto Sans Devanagari", sans-serif;
+  --font-numeric: "Poppins", "Noto Sans Devanagari", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+}

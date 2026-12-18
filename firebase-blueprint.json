@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized staff administrator profile for Digital Sarthi Academy.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the staff administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the staff administrator.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "DemoBooking": {
+      "title": "DemoBooking",
+      "description": "Student free demo class and admission inquiry record.",
+      "type": "object",
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "description": "Unique booking reference code.",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^DSA-[0-9]{4}-[A-F0-9]{6}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Student full name.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "description": "10-digit Indian mobile number.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[6-9][0-9]{9}$"
+        },
+        "village": {
+          "type": "string",
+          "description": "Student village or locality.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "course": {
+          "type": "string",
+          "description": "Selected course or combo pack.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "batch": {
+          "type": "string",
+          "description": "Preferred class batch timing.",
+          "minLength": 5,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "enrolled"],
+          "description": "Admission follow-up status."
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authenticated creator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "syncedToSheetAt": {
+          "type": "string",
+          "description": "Optional timestamp string when the booking was synced to Google Sheets.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when booking was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when booking was last updated."
+        }
+      },
+      "required": [
+        "referenceId",
+        "name",
+        "phone",
+        "village",
+        "course",
+        "batch",
+        "status",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SheetsIntegrationConfig": {
+      "title": "SheetsIntegrationConfig",
+      "description": "Connected Google Sheets spreadsheet metadata for lead collection.",
+      "type": "object",
+      "properties": {
+        "spreadsheetId": {
+          "type": "string",
+          "description": "Google Sheets spreadsheet ID.",
+          "minLength": 15,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "spreadsheetTitle": {
+          "type": "string",
+          "description": "Spreadsheet document title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sheetName": {
+          "type": "string",
+          "description": "Active sheet tab name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the staff admin who updated the config.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when config was updated."
+        }
+      },
+      "required": [
+        "spreadsheetId",
+        "spreadsheetTitle",
+        "sheetName",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Staff administrator role allowlist keyed by Firebase Auth UID."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/DemoBooking" },
+      "description": "Student free demo class bookings isolated by ownerUid and staff admin."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SheetsIntegrationConfig" },
+      "description": "Academy Google Sheets configuration managed exclusively by staff admins."
+    }
+  }
+}
